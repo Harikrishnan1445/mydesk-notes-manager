@@ -1,6 +1,6 @@
 import { FileText, LayoutDashboard, LogOut, SquarePen, User } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
-import { NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
+import { Link, NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
 import { api } from "../api";
 import { useAuth } from "../auth";
 import Avatar from "./Avatar";
@@ -46,13 +46,13 @@ export default function AppLayout() {
           <NavLink to="/account" className={link}><User size={16} /> My Account</NavLink>
         </nav>
         <div className="sidebar-foot">
-          <div className="user-chip">
+          <Link to="/account" className="user-chip" title="Open My Account">
             <Avatar user={user} size={28} />
             <div className="user-meta">
               <strong>{user.full_name}</strong>
               <span>{user.email}</span>
             </div>
-          </div>
+          </Link>
           <button className="nav-link logout" onClick={onLogout}><LogOut size={16} /> Logout</button>
         </div>
       </aside>
@@ -69,10 +69,10 @@ export default function AppLayout() {
               aria-label="Search notes"
             />
           </form>
-          <div className="topbar-user">
+          <Link to="/account" className="topbar-user" title="Open My Account">
             <Avatar user={user} size={24} />
             <span>{user.full_name}</span>
-          </div>
+          </Link>
         </header>
         <main className="content">
           <Outlet context={{ stats, refreshStats }} />

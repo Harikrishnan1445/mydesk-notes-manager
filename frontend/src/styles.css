@@ -176,3 +176,41 @@ button { font: inherit; cursor: pointer; }
 .btn-danger:hover { background: #b91c1c; }
 .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #0f172a; color: #fff; padding: 10px 16px; border-radius: 8px; font-size: 13px; z-index: 60; box-shadow: 0 8px 24px rgba(0,0,0,.2); }
 .toast.error { background: var(--red); }
+
+/* ---------- My Account ---------- */
+.account-grid { display: grid; grid-template-columns: 270px 1fr; gap: 16px; align-items: start; }
+@media (max-width: 860px) { .account-grid { grid-template-columns: 1fr; } }
+.profile-card { padding: 20px; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
+.profile-card h3 { font-size: 14px; font-weight: 600; margin-top: 10px; }
+.avatar-wrap { position: relative; width: 64px; height: 64px; }
+.camera-btn { position: absolute; right: -4px; bottom: -2px; width: 22px; height: 22px; border-radius: 50%; border: 1px solid var(--border); background: #fff; color: #334155; display: flex; align-items: center; justify-content: center; padding: 0; }
+.camera-btn:hover { background: #f1f5f9; }
+.profile-meta { width: 100%; border-top: 1px solid var(--border); margin-top: 14px; padding-top: 12px; display: flex; flex-direction: column; gap: 8px; color: var(--muted); font-size: 12px; }
+.profile-meta p { display: flex; align-items: center; gap: 8px; }
+.tabs-card { padding: 6px; display: flex; flex-direction: column; gap: 2px; }
+.tab-btn { display: flex; align-items: center; gap: 8px; background: none; border: 0; padding: 8px 10px; border-radius: 6px; font-size: 13px; color: #334155; text-align: left; }
+.tab-btn:hover { background: #f1f5f9; }
+.tab-btn.active { background: var(--blue-soft); color: var(--blue); font-weight: 500; }
+.info-list { margin: 0; padding: 4px 18px 8px; }
+.info-row { display: grid; grid-template-columns: 160px 1fr; padding: 12px 0; border-bottom: 1px solid #f1f5f9; font-size: 13px; }
+.info-row:last-child { border-bottom: 0; }
+.info-row dt { color: var(--muted); }
+.info-row dd { margin: 0; overflow-wrap: anywhere; }
+.card-body { padding: 4px 18px 18px; }
+.card-foot { display: flex; justify-content: flex-end; gap: 8px; padding: 12px 18px; background: #f8fafc; border-top: 1px solid var(--border); border-radius: 0 0 10px 10px; }
+.form-two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+@media (max-width: 600px) { .form-two { grid-template-columns: 1fr; } }
+.input:disabled { background: #f8fafc; color: var(--muted); }
+
+/* ---------- Photo cropper ---------- */
+.crop-body { display: flex; flex-direction: column; align-items: center; gap: 12px; padding-top: 16px; }
+.crop-view { position: relative; border-radius: 50%; overflow: hidden; background: #e2e8f0; cursor: grab; touch-action: none; user-select: none; box-shadow: 0 0 0 3px #fff, 0 0 0 4px var(--border); }
+.crop-view:active { cursor: grabbing; }
+.zoom-row { display: flex; align-items: center; gap: 10px; width: 100%; max-width: 300px; }
+.zoom-row input[type="range"] { flex: 1; accent-color: var(--blue); }
+
+/* ---------- Profile shortcuts (sidebar + top bar open My Account) ---------- */
+.user-chip { text-decoration: none; color: inherit; border-radius: 6px; }
+.user-chip:hover { background: #f1f5f9; }
+.topbar-user { text-decoration: none; color: inherit; }
+.topbar-user:hover span { color: var(--blue); }
