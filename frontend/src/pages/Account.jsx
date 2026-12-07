@@ -11,7 +11,7 @@ const MAX_PICK_BYTES = 8 * 1024 * 1024;
 const ALLOWED = ["image/jpeg", "image/png", "image/webp"];
 
 export default function Account() {
-  const { setUser } = useAuth();
+  const { user, setUser } = useAuth();
   const [acc, setAcc] = useState(null);
   const [error, setError] = useState("");
   const [tab, setTab] = useState("profile"); // "profile" | "password"
@@ -81,7 +81,9 @@ export default function Account() {
             <p className="muted small">{acc.email}</p>
             <div className="profile-meta">
               <p><Calendar size={13} /> Member since {memberSince}</p>
-              <p><FileText size={13} /> {acc.notes_count} {acc.notes_count === 1 ? "note" : "notes"} saved</p>
+              {user.role !== "admin" && (
+                <p><FileText size={13} /> {acc.notes_count} {acc.notes_count === 1 ? "note" : "notes"} saved</p>
+              )}
             </div>
           </section>
 
