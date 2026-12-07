@@ -1,6 +1,7 @@
 from datetime import datetime, timezone
+from typing import Optional
 
-from sqlalchemy import Boolean, DateTime, ForeignKey, Integer, String, Text
+from sqlalchemy import Boolean, DateTime, ForeignKey, Integer, LargeBinary, String, Text
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from .database import Base
@@ -26,6 +27,7 @@ class User(Base):
     notes: Mapped[list["Note"]] = relationship(
         back_populates="owner", cascade="all, delete-orphan"
     )
+    avatar: Mapped[Optional["Avatar"]] = relationship(uselist=False, cascade="all, delete-orphan")
 
 
 class Note(Base):
@@ -39,3 +41,13 @@ class Note(Base):
     updated_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow, onupdate=utcnow)
 
     owner: Mapped[User] = relationship(back_populates="notes")
+
+
+class Avatar(Base):
+    """Profile photo stored in the database so it survives restarts on hosts with temporary disks."""
+    __tablename__ = "avatars"
+
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), primary_key=True)
+    content_type: Mapped[str] = mapped_column(String(50))
+    data: Mapped[bytes] = mapped_column(LargeBinary)
+    updated_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow, onupdate=utcnow)

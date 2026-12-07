@@ -1,3 +1,5 @@
+import base64
+
 from .conftest import auth, register
 
 
@@ -69,3 +71,23 @@ def test_admin_access_block_and_delete(client):
     # delete user -> notes are removed too
     assert client.delete(f"/api/admin/users/{uid}", headers=auth(at)).status_code == 204
     assert client.get("/api/admin/notes?search=mine", headers=auth(at)).json()["total"] == 0
+
+
+PNG_1X1 = base64.b64decode(
+    "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=="
+)
+
+
+def test_avatar_is_stored_in_database_and_served(client):
+    reg = register(client, email="avatar@test.app").json()
+    token, uid = reg["access_token"], reg["user"]["id"]
+
+    r = client.post("/api/account/avatar", files={"file": ("a.png", PNG_1X1, "image/png")}, headers=auth(token))
+    assert r.status_code == 200
+    assert r.json()["avatar_url"].startswith(f"/api/avatars/{uid}")
+
+    got = client.get(f"/api/avatars/{uid}")
+    assert got.status_code == 200 and got.content == PNG_1X1
+
+    bad = client.post("/api/account/avatar", files={"file": ("a.txt", b"hello", "text/plain")}, headers=auth(token))
+    assert bad.status_code == 400
